@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'uploads' => [
+        'max_bytes' => 5 * 1024 * 1024,
+        'allowed_mimes' => ['image/jpeg','image/png','image/webp','image/gif'],
+        'allowed_ext' => ['jpg','jpeg','png','webp','gif'],
+    ],
+    'html_allowlist' => [
+        'tags' => ['p','br','strong','em','u','s','span','blockquote','code','pre','h2','h3','h4','ul','ol','li','a','img','figure','figcaption','oembed'],
+        'attrs' => [
+            'a' => ['href','title','rel','target'],
+            'img' => ['src','alt','title','width','height','loading'],
+            'ol' => ['type','start','reversed'],
+            'ul' => ['type'],
+            'oembed' => ['url'],
+            '*' => ['class'],
+        ],
+        'protocols' => ['http','https','mailto','tel'],
+    ],
+    'csp' => [
+        'dev' => [
+            "default-src 'self'",
+            "img-src 'self' data: blob:",
+            "style-src 'self' 'unsafe-inline'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            "connect-src 'self' ws: http: https:",
+            "font-src 'self' data:",
+            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
+            "media-src 'self' blob: https:",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+        ],
+        'prod' => [
+            "default-src 'self'",
+            "img-src 'self' data: https:",
+            "style-src 'self' 'unsafe-inline'",
+            "script-src 'self'",
+            "connect-src 'self' https:",
+            "font-src 'self' data:",
+            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
+            "media-src 'self' https:",
+            "frame-ancestors 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "upgrade-insecure-requests",
+        ],
+    ],
+];
